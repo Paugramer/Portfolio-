@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="index.js" defer></script>
+</head>
+<body>
+  <!-- Navigation -->
+<nav id="navbar">
+  <div class="logo">
+    <h1>Pau<span>gramer</span></h1>
+  </div>
+  <ul id="navlink">
+    <li><a href="#home" class="active">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#Project">Project</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+
+  <!-- Hamburger Menu -->
+  <div id="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</nav>
+
+<!-- Home Section -->
+<section id="home">
+  <!-- Animated Circles Background -->
+  <div class="circles">
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+  </div>
+
+  <div class="content">
+    <h1>Hello I am          <span>Paulo Aguilar</span></h1>
+    <h2>Front-end/Back-end Developer</h2>
+    <p>
+      Transforming ideas into stunning websites and powerful apps that deliver
+      seamless experiences. Let's build something great together!
+    </p>
+    <a href="#Project" class="btn">View my Work</a>
+  </div>
+
+  <div class="image">
+    <img src="img/pics.png" alt="Paulo Aguilar" id="resumeImage" />
+  </div>
+</section>
+
+<!-- Popup Modal -->
+<div class="popup" id="resumePopup">
+  <div class="popup-content">
+    <h2>My Resume</h2>
+    <iframe src="resune.pdf"></iframe>
+    <a href="resune.pdf" class="download-btn" download>Download Now</a>
+    <span class="close-btn">Close</span>
+  </div>
+</div>
+
+
+    
+    <section id="about">
+        <h1 class="main-heading">About <span>Me</span></h1>
+        <div class="image">
+            <img src="img/pics1.png" alt="Paulo Aguilar" id="infoImage">
+        </div>
+        <div class="content">
+            <h2>Front-end and Back-end Developer</h2>
+            <p>
+                As a Third-year Information Systems student at Camarines Norte State College, I am building a solid foundation in web and app development. 
+                With a focus on designing user-friendly and responsive interfaces, I transform ideas into functional and impactful digital solutions. 
+                Each project presents an opportunity to refine my skills, tackle challenges, and deliver innovative results that align with modern 
+                technology trends and user expectations.
+            </p>
+            <a href="resume.pdf" class="btn" download>Download Now</a>
+        </div>
+    </section>
+    
+    <!-- Popup Modal -->
+    <div id="infoModal" class="popup">
+        <div class="popup-content">
+            <span class="close-btns">&times;</span>
+            <img src="img/pics.png" alt="Paulo Aguilar" class="popup-image">
+            <h2>Paulo Aguilar</h2>
+            <p><strong>Full Name:</strong> Paulo V. Aguilar</p>
+            <p><strong>Address:</strong> Camarines Norte, Philippines</p>
+            <p><strong>Phone Number:</strong> 09639925235</p>
+            <p><strong>Email:</strong> pauloaguilarvidalgmail.com</p>
+            <p><strong>School:</strong> Camarines Norte State College</p>
+        </div>
+    </div>
+    
+    
+<!-- ===== My Projects Section ===== -->
+<section id="Project" class="projects-section">
+  <div class="projects-inner">
+    <h1>My <span>Projects</span></h1>
+    <p class="projects-short-desc">
+      A collection of projects I have completed, each presented with an interactive gallery for detailed viewing.
+    </p>
+
+    <div class="project-buttons" role="tablist" aria-label="Projects">
+      <button class="project-btn" data-project="tiffany">Tiffany Cucina</button>
+      <button class="project-btn" data-project="bicol">Bicol Dish Recipe App</button>
+      <button class="project-btn" data-project="lhetappetit">Lhetappetit</button>
+      <button class="project-btn" data-project="ebangka">E-Bangka</button>
+    </div>
+
+    <div id="projectViewer" class="project-viewer" hidden>
+      <div class="viewer-controls">
+        <button id="viewerPrevProject" class="small-btn" aria-label="Previous image">&lsaquo;</button>
+        <div class="viewer-title-wrap">
+          <div id="viewerTitle" class="viewer-title">Project Title</div>
+        </div>
+        <button id="viewerNextProject" class="small-btn" aria-label="Next image">&rsaquo;</button>
+      </div>
+
+      <!-- ✅ Description moved below title -->
+      <p id="projectMainDesc" class="project-main-desc"></p>
+
+      <div class="viewer-stage" id="viewerStage">
+        <img id="imgPrev" class="viewer-img prev" src="" alt="previous image">
+        <img id="imgCenter" class="viewer-img center" src="" alt="main image">
+        <img id="imgNext" class="viewer-img next" src="" alt="next image">
+      </div>
+
+      <!-- Removed bottom caption -->
+      <div class="viewer-footer">
+        <span id="viewerCounter" class="viewer-counter">0 / 0</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Project Modal ===== -->
+<div id="projectModal" class="project-modal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-content" role="dialog" aria-modal="true">
+    <button class="modal-close" data-close aria-label="Close">&times;</button>
+
+    <div class="modal-body">
+      <button id="modalPrev" class="modal-nav prev" aria-label="Previous">&lsaquo;</button>
+      <img id="modalImage" src="" alt="Large project image">
+      <button id="modalNext" class="modal-nav next" aria-label="Next">&rsaquo;</button>
+    </div>
+
+    <div class="modal-footer">
+      <h2 id="modalTitle">Project Name</h2>
+      <p id="modalImageDesc">Image description goes here.</p>
+      <div class="modal-counter-wrap">
+        <span id="modalCount">1 / 1</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+    
+
+    <section id="skills">
+        <h1>Skills and Tools</h1>
+        <h2>"Every project enhances my skill."</h2>
+        
+        <div class="card-container">
+            <!-- Programming Languages -->
+            <div class="cards">
+                <h3>Programming Languages</h3>
+                <div class="description">
+                    <div class="item">
+                        <img src="img/html.png" alt="HTML Icon"><p>HTML</p>
+                    </div>
+                    <div class="item">
+                        <img src="img/css.png" alt="CSS Icon"><p>CSS</p>
+                    </div>
+                    <div class="item">
+                        <img src="img/javascript.png" alt="JavaScript Icon"><p>JavaScript</p>
+                    </div>
+                    <div class="item">
+                        <img src="img/python.png" alt="Python Icon"><p>Python</p>
+                    </div>
+                    <div class="item">
+                        <img src="img/java.png" alt="Java Icon"><p>Java</p>
+                    </div>
+                    <div class="item">
+                        <img src="img/php.png" alt="Php Icon"><p>Php</p>
+                    </div>
+                </div>
+            </div>
+    
+            <!-- Frameworks and Libraries -->
+            <div class="cards">
+                <h3>Frameworks / Libraries</h3>
+                <div class="description">
+                    <div class="item">
+                        <img src="img/reactjs.png" alt="React.js Icon"><p>React.js</p>
+                    </div>
+                    <div class="item">
+                        <img src="img/nodejs.png" alt="Node.js Icon"><p>Node.js</p>
+                    </div>
+                    <div class="item">
+                        <img src="img/bootstrap.png" alt="Bootstrap Icon"><p>Bootstrap</p>
+                    </div>
+                </div>
+            </div>
+    
+            <!-- Tools -->
+            <div class="cards">
+                <h3>Tools</h3>
+                <div class="description">
+                    <div class="item">
+                        <img src="img/mysql.png" alt="MySQL Icon"><p>MySQL</p>
+                    </div>
+                    <div class="item">
+                        <img src="img/firebase.png" alt="Firebase Icon"><p>Firebase</p>
+                    </div>
+                    <div class="item">
+                        <img src="img/visualstudio.png" alt="VS Code Icon"><p>Visual Studio Code</p>
+                    </div>
+                    <div class="item">
+                        <img src="img/androidstudio.png" alt="Android Studio Icon"><p>Android Studio</p>
+                    </div>
+                    <div class="item">
+                        <img src="img/eclipse.png" alt="Eclipse Icon"><p>Eclipse</p>
+                    </div>
+                    <div class="item">
+                        <img src="img/sublime.png" alt="Sublime Text Icon"><p>Sublime Text</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="contact">
+        <h1>Contact <span>Me</span></h1>
+        <div class="contact-icons">
+            <!-- Facebook Icon with Link -->
+            <div class="icon">
+                <a href="https://www.facebook.com/paulo.aguilar.9484" target="_blank">
+                    <img src="img/facebook.png" alt="Facebook">
+                    <p>Paulo Aguilar</p>
+                </a>
+            </div>
+    
+            <!-- Gmail Icon with Link -->
+            <div class="icon">
+                <a href="mailto:pauloaguilarvidal@gmail.com" target="_blank">
+                    <img src="img/gmail.png" alt="Email">
+                    <P>paulovidalaguilar@gmail.com</P>
+                </a>
+            </div>
+    
+            <!-- Phone Icon with Link -->
+            <div class="icon">
+                <a href="tel:09639925235" target="_blank">
+                    <img src="img/contact.png" alt="Phone">
+                    <p>09665311512</p>
+                </a>
+            </div>
+        </div>     
+        <div class="contact-form">
+            <h2>Message me</h2>
+            <form>
+                <div class="input-group">
+                    <input type="text" id="name" name="name" placeholder="Your Name" required>
+                    <input type="email" id="email" name="email" placeholder="Your Email" required>
+                </div>
+                <textarea id="message" name="message" placeholder="Your Message" required></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+    </section>
+    
+    <footer id="footer">
+        <div class="footer-content">
+            <div class="logo">
+                <h1>Pau<span>gramer</span></h1>
+            </div>
+            <ul class="social-links">
+                <li><a href="https://www.facebook.com/paulo.aguilar.9484" target="_blank">
+                    <img src="img/facebook.png" alt="Facebook"> Facebook</a>
+                </li>
+                <li><a href="mailto:pauloaguilarvidal@gmail.com" target="_blank">
+                    <img src="img/gmail.png" alt="Gmail"> Email</a>
+                </li>
+                <li><a href="tel:09639925235" target="_blank">
+                    <img src="img/contact.png" alt="Phone"> Call</a>
+                </li>
+            </ul>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Paulo Aguilar. All Rights Reserved.</p>
+        </div>
+    </footer>
+    
+</body>
+</html>
